@@ -9,8 +9,9 @@ Site: https://chrxvtian.github.io/
 - LinkedIn: https://www.linkedin.com/in/christian-leyva-guevara-a476a2397
 - GitHub: https://github.com/chrxvtian
 - Instagram: https://www.instagram.com/cc.chrxvtian
-- TikTok: https://www.tiktok.com/@Chrxvtian.geek
 - Phone: +1-951-384-9055
+- GeekTek AI Technologies: https://chrxvtian.github.io/geektek-ai-technologies/
+- SolarGeek: https://chrxvtian.github.io/geektek-ai-technologies/solargeek/
 
 ## Sections
 

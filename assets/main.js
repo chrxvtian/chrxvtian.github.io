@@ -107,21 +107,69 @@
     updateDepth();
   }
 
-  /* Business-card tilt — fine pointers only, motion allowed. */
-  var bizCard = document.getElementById("biz-card");
-  if (bizCard && finePointer.matches && !reduceMotion.matches) {
-    bizCard.addEventListener("pointermove", function (e) {
+  /* Business-card tilt — fine pointers only, motion allowed. Tilt is
+     applied to the WRAPPER (.card-tilt); the flip transform lives on the
+     inner card (.biz-card), so the two never combine or fight. */
+  var tiltEl = document.getElementById("card-tilt");
+  if (tiltEl && finePointer.matches && !reduceMotion.matches) {
+    tiltEl.addEventListener("pointermove", function (e) {
       if (reduceMotion.matches) return;
-      var r = bizCard.getBoundingClientRect();
+      var r = tiltEl.getBoundingClientRect();
       var px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
       var py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-      bizCard.style.setProperty("--ry", (px * 5).toFixed(2) + "deg");
-      bizCard.style.setProperty("--rx", (-py * 5).toFixed(2) + "deg");
+      tiltEl.style.transform = "rotateX(" + (-py * 4).toFixed(2) + "deg) rotateY(" + (px * 4).toFixed(2) + "deg)";
     });
-    bizCard.addEventListener("pointerleave", function () {
-      bizCard.style.setProperty("--rx", "0deg");
-      bizCard.style.setProperty("--ry", "0deg");
-    });
+    tiltEl.addEventListener("pointerleave", function () { tiltEl.style.transform = ""; });
+  }
+
+  /* Card flip — two drivers, one non-fight rule.
+     Scroll driver: progress through the tall hero stage maps to
+     rotateY 0deg -> 180deg on the preserve-3d card.
+     Manual driver: the flip button toggles an explicit state.
+     NON-FIGHT RULE: while a manual state is set, the scroll driver is
+     ignored; the manual state is cleared only when the hero flip zone
+     is fully passed (progress >= 1), where scroll and the flipped state
+     agree (180deg), so control returns to scroll with no snap. */
+  var bizCard = document.getElementById("biz-card");
+  var heroEl = document.querySelector(".hero");
+  var flipBtn = document.getElementById("flip-btn");
+  if (bizCard && heroEl && !reduceMotion.matches) {
+    var manualFlip = null; /* null = scroll drives; true/false = manual */
+    var flippedNow = false;
+    var flipTick = false;
+    var flipProgress = function () {
+      var total = heroEl.offsetHeight - (window.innerHeight || 1);
+      if (total <= 0) return 0;
+      var start = heroEl.offsetTop;
+      var p = ((window.scrollY || 0) - start) / total;
+      return Math.max(0, Math.min(1, p));
+    };
+    var applyFlip = function () {
+      flipTick = false;
+      if (reduceMotion.matches) { bizCard.style.transform = ""; return; }
+      var prog = flipProgress();
+      if (manualFlip !== null && prog >= 1) manualFlip = null;
+      var angle = manualFlip !== null ? (manualFlip ? 180 : 0) : prog * 180;
+      flippedNow = angle > 90;
+      bizCard.style.transform = "rotateY(" + angle.toFixed(2) + "deg)";
+      if (flipBtn) {
+        flipBtn.setAttribute("aria-pressed", String(flippedNow));
+        flipBtn.setAttribute("aria-label", flippedNow ? "Flip the business card to the front" : "Flip the business card to the back");
+        flipBtn.textContent = flippedNow ? "Show front" : "Flip card";
+      }
+    };
+    var onFlipScroll = function () {
+      if (!flipTick) { flipTick = true; window.requestAnimationFrame(applyFlip); }
+    };
+    window.addEventListener("scroll", onFlipScroll, { passive: true });
+    window.addEventListener("resize", onFlipScroll);
+    if (flipBtn) {
+      flipBtn.addEventListener("click", function () {
+        manualFlip = !flippedNow;
+        applyFlip();
+      });
+    }
+    applyFlip();
   }
 
   /* Constellation */

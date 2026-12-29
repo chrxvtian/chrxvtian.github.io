@@ -350,12 +350,7 @@ body {
 }
 /* Card tilt — enhancement only: fine pointer, motion allowed. JS sets
    --rx / --ry; without JS the variables are unset and the card is flat. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .biz-card {
-    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform var(--dur) var(--ease);
-  }
-}
+/* Tilt moved to .card-tilt wrapper (flip owns .biz-card transform). */
 
 /* Sections */
 .section { padding-top: 6.5rem; }
@@ -881,4 +876,144 @@ html[data-motion="reduced"] .biz-card { transform: none !important; }
   .nav-list { gap: 0.25rem; }
   .nav-list a { padding-inline: 0.375rem; }
   .hero { padding-top: 0.5rem; }
+}
+
+/* ===== PHYSICAL FLIPPING CARD (2026 rebuild) =====
+   Default (no JS): both faces stack in normal flow, fully visible.
+   html.js: faces become absolute preserve-3d layers of one card object
+   with real card proportions (aspect-ratio 7/4), thickness and shadow.
+   Reduced motion (media query or data-motion): stacked static panels. */
+.hero { padding: 0; overflow: visible; }
+.hero-sticky { position: relative; }
+html.js .hero { height: 180vh; }
+html.js .hero-sticky { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; padding-block: 5.25rem 1.5rem; }
+.card-scene { perspective: 1600px; max-width: 48rem; margin-inline: auto; }
+.card-tilt { transform-style: preserve-3d; }
+.biz-card { max-width: 48rem; margin-inline: auto; background: transparent; border: none; box-shadow: none; padding: 0; display: grid; gap: 1.25rem; }
+.card-face { position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 1rem; padding: 1.5rem 1.75rem; box-shadow: 0 2rem 4rem rgba(0,0,0,.55), inset 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent); display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; }
+html.js .biz-card { display: block; aspect-ratio: 7 / 4; position: relative; transform-style: preserve-3d; }
+.card-tilt { position: relative; }
+/* Card thickness: real 3D edge faces on the right and bottom edges of
+   the card object, spanning 12px behind the face plane. Narrow edge
+   strips only — they never cover a face at any flip angle. The strips
+   are inset from the corners by the face border-radius (plus 2px):
+   a real card's edge follows its rounded corners, and a full-length
+   strip shows through the faces' rounded corner cutouts under the
+   scene perspective as black tabs at rest (review FIX-1). */
+html.js .biz-card { --edge-inset: calc(1rem + 2px); }
+html.js .biz-card::before { content: ""; position: absolute; top: var(--edge-inset); left: 100%; width: 12px; height: calc(100% - 2 * var(--edge-inset)); background: #04060b; transform-origin: left center; transform: rotateY(90deg); }
+html.js .biz-card::after { content: ""; position: absolute; top: 100%; left: var(--edge-inset); width: calc(100% - 2 * var(--edge-inset)); height: 12px; background: #04060b; transform-origin: center top; transform: rotateX(-90deg); }
+html.js .card-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+html.js .card-back { transform: rotateY(180deg); }
+.biz-strip { justify-content: flex-start; }
+.biz-main { flex-wrap: nowrap; margin-top: 0; }
+.biz-photo { width: 104px; height: 104px; }
+.biz-name { font-size: clamp(1.7rem, 4.2vw, 2.5rem); }
+.biz-role { font-size: 1rem; margin-top: .4rem; }
+.biz-rows { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+.biz-row { flex-wrap: nowrap; align-items: center; border-bottom: none; padding-block: 0; gap: .5rem; }
+.biz-row dt { min-width: 0; }
+.biz-handles { margin-top: 0; }
+.hero-lede { margin: 0; font-size: clamp(.98rem, 2vw, 1.18rem); line-height: 1.45; }
+.back-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.back-links a { display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-height: 48px; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); color: var(--ink); text-decoration: none; }
+.back-links a:hover { border-color: var(--accent); }
+.back-name { font-weight: 700; font-size: .92rem; line-height: 1.2; }
+.back-handle { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); line-height: 1.25; overflow-wrap: anywhere; }
+.card-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; max-width: 48rem; margin: 1rem auto 0; }
+.flip-btn { min-height: 48px; padding: .75rem 1.4rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; border: 1px solid transparent; cursor: pointer; }
+.hero-caption { margin: 0; max-width: none; }
+.hero-actions-row { max-width: 48rem; margin: 1rem auto 0; }
+.service-link a { display: inline-flex; align-items: center; min-height: 48px; color: var(--accent); font-weight: 700; text-underline-offset: .25em; }
+@media (max-width: 47.99rem) {
+  .card-face { padding: .68rem .8rem; gap: .2rem; border-radius: .8rem; }
+  html.js .biz-card { --edge-inset: calc(.8rem + 2px); }
+  /* Front rows stack full-width at phone width (review FIX-2): in the
+     two-column grid the LOCATION value was squeezed into a 3-line
+     column beside PHONE; stacked, it takes one line and PHONE keeps
+     its own uncrowded row. The stacked rows cost ~24px of face height
+     the 7/4 face does not have to spare, so the front face's own
+     spacing tightens by the same amount (front face only — the back
+     face and the desktop layout are untouched). */
+  .biz-rows { grid-template-columns: 1fr; gap: .2rem; }
+  .card-front { padding-block: .36rem; gap: .06rem; }
+  .card-front .biz-strip { padding-bottom: .08rem; line-height: 1.3; }
+  .card-front .biz-rows { padding-top: .05rem; }
+  .card-front .biz-name { line-height: 1.04; }
+  .card-front .biz-role { margin-top: .1rem; line-height: 1.2; }
+  .biz-strip { font-size: .58rem; padding-bottom: .3rem; }
+  .biz-main { gap: .6rem; }
+  .biz-photo { width: 54px; height: 54px; border-radius: .6rem; outline-offset: 3px; }
+  .biz-name { font-size: 1.12rem; line-height: 1.08; }
+  .biz-role { font-size: .74rem; line-height: 1.25; margin-top: .22rem; }
+  .biz-rows { gap: .6rem; padding-top: .2rem; }
+  .biz-row { gap: .35rem; }
+  .biz-row dt { font-size: .56rem; }
+  .biz-row dd { font-size: .66rem; line-height: 1.25; }
+  .biz-row dd a { min-height: 44px; }
+  .biz-handles { gap: .3rem; }
+  .biz-handles a { padding: .3rem .5rem; font-size: .66rem; }
+  .biz-handles .handle { display: inline; }
+  .hero-lede { font-size: .76rem; line-height: 1.32; }
+  .back-links { gap: .35rem; }
+  .back-links a { min-height: 48px; padding: .3rem .45rem; border-radius: .6rem; }
+  .back-name { font-size: .7rem; }
+  .back-handle { font-size: .56rem; }
+  html.js .hero-sticky { padding-block: 4.75rem 1rem; }
+}
+/* Reduced motion: stacked static faces, no flip, no sticky stage */
+@media (prefers-reduced-motion: reduce) {
+  html.js .hero { height: auto; }
+  html.js .hero-sticky { position: static; min-height: 0; display: block; padding-block: 2rem; }
+  html.js .biz-card { aspect-ratio: auto; display: grid; transform: none !important; }
+  html.js .card-face { position: static; overflow: visible; transform: none; }
+  html.js .biz-card::before, html.js .biz-card::after { display: none; }
+}
+html[data-motion="reduced"] .hero { height: auto; }
+html[data-motion="reduced"] .hero-sticky { position: static; min-height: 0; display: block; padding-block: 2rem; }
+html[data-motion="reduced"] .biz-card { aspect-ratio: auto; display: grid; transform: none !important; }
+html[data-motion="reduced"] .card-face { position: static; overflow: visible; transform: none; }
+html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-card::after { display: none; }
+html[data-motion="reduced"] .card-tilt { transform: none !important; }
+html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-card::after { display: none; }
+
+/* Narrow-phone front-face fit (<=380px, FIX-2 follow-up): at 360px the
+   card face is only 320x182.8, and the front content (stacked rows from
+   FIX-2 plus handle pills wrapping to two 44px rows) overflowed the
+   face's bottom edge by ~72px — the pills spilled off the card. In
+   this query ONLY, the front face is compacted so all three handle
+   pills sit on ONE row fully inside the face: pill font/padding and
+   the face's own spacing tighten, the name/role type steps down (the
+   role fits one line), and the photo shrinks. Pills stay real links
+   at min-height 44px (the review's zero sub-44px gate is not
+   regressed), no text changes, and the 402px and desktop layouts are
+   untouched (this query stops at 380px). */
+@media (max-width: 23.75rem) {
+  .card-front { padding: .22rem .65rem; gap: .04rem; }
+  .card-front .biz-strip { font-size: .52rem; line-height: 1.2; padding-bottom: .05rem; }
+  .card-front .biz-main { gap: .5rem; }
+  .card-front .biz-photo { width: 44px; height: 44px; }
+  .card-front .biz-name { font-size: .98rem; line-height: 1.02; }
+  .card-front .biz-role { font-size: .62rem; line-height: 1.18; margin-top: .08rem; }
+  .card-front .biz-rows { gap: .12rem; padding-top: .04rem; }
+  .card-front .biz-row dt { font-size: .52rem; }
+  .card-front .biz-row dd { font-size: .62rem; }
+  .card-front .biz-handles { flex-wrap: nowrap; gap: .25rem; }
+  .card-front .biz-handles a { padding: .25rem .4rem; font-size: .58rem; letter-spacing: .02em; gap: .25rem; }
+  /* Back face, same query (FIX-3): at 360px the back content measured
+     220px in the 180px face — the contact grid's second tile row sat
+     below the face's bottom edge. The same compaction is extended to
+     .card-back ONLY here: face padding/gap and the strip tighten like
+     the front, the lede steps down, and the contact tiles tighten
+     (padding, name/handle type, internal gap, grid gap) so both tile
+     rows land on the tiles' new 44px floor — min-height drops 48px ->
+     44px, never below it, so the review's zero sub-44px gate holds.
+     No text changes; 402px and desktop are untouched. */
+  .card-back { padding: .22rem .65rem; gap: .04rem; }
+  .card-back .biz-strip { font-size: .52rem; line-height: 1.2; padding-bottom: .05rem; }
+  .card-back .hero-lede { font-size: .68rem; line-height: 1.22; }
+  .card-back .back-links { gap: .25rem; }
+  .card-back .back-links a { min-height: 44px; padding: .18rem .35rem; gap: .08rem; }
+  .card-back .back-name { font-size: .62rem; line-height: 1.15; }
+  .card-back .back-handle { font-size: .52rem; line-height: 1.15; }
 }
