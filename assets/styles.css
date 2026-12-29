@@ -366,7 +366,7 @@ body {
 .section-intro {
   margin: 1rem 0 0;
   font-size: 1.25rem;
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--muted);
   max-width: 42rem;
 }
@@ -396,7 +396,7 @@ body {
 .flagship-line {
   margin: 1rem 0 0;
   font-size: 1.25rem;
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--muted);
   max-width: 42rem;
 }
@@ -914,7 +914,7 @@ html.js .card-back { transform: rotateY(180deg); }
 .biz-row { flex-wrap: nowrap; align-items: center; border-bottom: none; padding-block: 0; gap: .5rem; }
 .biz-row dt { min-width: 0; }
 .biz-handles { margin-top: 0; }
-.hero-lede { margin: 0; font-size: clamp(.98rem, 2vw, 1.18rem); line-height: 1.45; }
+.hero-lede { margin: 0; font-size: clamp(.98rem, 2vw, 1.18rem); line-height: 1.6; }
 .back-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; list-style: none; margin: 0; padding: 0; }
 .back-links a { display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-height: 48px; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); color: var(--ink); text-decoration: none; }
 .back-links a:hover { border-color: var(--accent); }
@@ -936,19 +936,19 @@ html.js .card-back { transform: rotateY(180deg); }
      spacing tightens by the same amount (front face only — the back
      face and the desktop layout are untouched). */
   .biz-rows { grid-template-columns: 1fr; gap: .2rem; }
-  .card-front { padding-block: .36rem; gap: .06rem; }
+  .card-front { padding-block: .26rem; gap: .02rem; }
   .card-front .biz-strip { padding-bottom: .08rem; line-height: 1.3; }
   .card-front .biz-rows { padding-top: .05rem; }
   .card-front .biz-name { line-height: 1.04; }
   .card-front .biz-role { margin-top: .1rem; line-height: 1.2; }
-  .biz-strip { font-size: .58rem; padding-bottom: .3rem; }
+  .biz-strip { font-size: .6875rem; padding-bottom: .3rem; }
   .biz-main { gap: .6rem; }
   .biz-photo { width: 54px; height: 54px; border-radius: .6rem; outline-offset: 3px; }
   .biz-name { font-size: 1.12rem; line-height: 1.08; }
   .biz-role { font-size: .74rem; line-height: 1.25; margin-top: .22rem; }
   .biz-rows { gap: .6rem; padding-top: .2rem; }
   .biz-row { gap: .35rem; }
-  .biz-row dt { font-size: .56rem; }
+  .biz-row dt { font-size: .6875rem; }
   .biz-row dd { font-size: .66rem; line-height: 1.25; }
   .biz-row dd a { min-height: 44px; }
   .biz-handles { gap: .3rem; }
@@ -990,13 +990,13 @@ html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-
    untouched (this query stops at 380px). */
 @media (max-width: 23.75rem) {
   .card-front { padding: .22rem .65rem; gap: .04rem; }
-  .card-front .biz-strip { font-size: .52rem; line-height: 1.2; padding-bottom: .05rem; }
+  .card-front .biz-strip { font-size: .6875rem; line-height: 1.2; padding-bottom: .05rem; }
   .card-front .biz-main { gap: .5rem; }
   .card-front .biz-photo { width: 44px; height: 44px; }
   .card-front .biz-name { font-size: .98rem; line-height: 1.02; }
   .card-front .biz-role { font-size: .62rem; line-height: 1.18; margin-top: .08rem; }
   .card-front .biz-rows { gap: .12rem; padding-top: .04rem; }
-  .card-front .biz-row dt { font-size: .52rem; }
+  .card-front .biz-row dt { font-size: .6875rem; }
   .card-front .biz-row dd { font-size: .62rem; }
   .card-front .biz-handles { flex-wrap: nowrap; gap: .25rem; }
   .card-front .biz-handles a { padding: .25rem .4rem; font-size: .58rem; letter-spacing: .02em; gap: .25rem; }
@@ -1010,7 +1010,7 @@ html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-
      44px, never below it, so the review's zero sub-44px gate holds.
      No text changes; 402px and desktop are untouched. */
   .card-back { padding: .22rem .65rem; gap: .04rem; }
-  .card-back .biz-strip { font-size: .52rem; line-height: 1.2; padding-bottom: .05rem; }
+  .card-back .biz-strip { font-size: .6875rem; line-height: 1.2; padding-bottom: .05rem; }
   .card-back .hero-lede { font-size: .68rem; line-height: 1.22; }
   .card-back .back-links { gap: .25rem; }
   .card-back .back-links a { min-height: 44px; padding: .18rem .35rem; gap: .08rem; }
@@ -1137,7 +1137,7 @@ html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-
    unchanged; no tap target below 44px. */
 @media (max-width: 47.99rem) {
   .card-back { padding: 0.45rem 0.7rem; gap: 0.12rem; }
-  .card-back .biz-strip { font-size: 0.54rem; line-height: 1.25; padding-bottom: 0.15rem; }
+  .card-back .biz-strip { font-size: 0.6875rem; line-height: 1.25; padding-bottom: 0.15rem; }
   .card-back .back-top { gap: 0.6rem; }
   .card-back .hero-lede { font-size: 0.68rem; line-height: 1.24; }
   .card-back .qr-plate img { width: 56px; height: 56px; border-radius: 0.375rem; }
@@ -1150,13 +1150,13 @@ html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-
 /* 360px back fit: same compaction, one step further (tiles already at
    the 44px floor here in the earlier block). */
 @media (max-width: 23.75rem) {
-  .card-back { padding: 0.3rem 0.6rem; gap: 0.06rem; }
-  .card-back .biz-strip { font-size: 0.5rem; line-height: 1.2; padding-bottom: 0.05rem; }
+  .card-back { padding: 0.3rem 0.6rem; gap: 0.02rem; }
+  .card-back .biz-strip { font-size: 0.6875rem; line-height: 1.2; padding-bottom: 0.05rem; }
   .card-back .back-top { gap: 0.5rem; }
   .card-back .hero-lede { font-size: 0.6rem; line-height: 1.2; }
   .card-back .qr-plate img { width: 52px; height: 52px; }
-  .card-back .qr-plate figcaption { margin-top: 0.15rem; font-size: 0.46rem; }
-  .card-back .back-links { gap: 0.2rem; }
+  .card-back .qr-plate figcaption { margin-top: 0.05rem; font-size: 0.46rem; }
+  .card-back .back-links { gap: 0.12rem; }
   .card-back .back-links a { min-height: 44px; padding: 0.15rem 0.32rem; }
   .card-back .back-name { font-size: 0.6rem; line-height: 1.15; }
   .card-back .back-handle { font-size: 0.5rem; line-height: 1.15; }
@@ -1240,3 +1240,43 @@ html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-
   .card-main .bento-tile { padding: 0.5rem 0.875rem; }
   .card-main .bento-services span { padding-block: 0.12rem; }
 }
+
+/* ===== DESIGN COAT (Dec 28, 2026 — visual deep-dive deltas) =====
+   Adopt-as-is items only: D4 selection, D5 scrim, D9 scrollspy nav.
+   D15 (focus rings) needed no addition: the global :focus-visible
+   rule near the top of this file already ships a 3px amber outline,
+   stronger than the delta's 2px spec — verified by probe. */
+
+/* D4 — designed text selection (Comeau): the amber/accent-ink pair. */
+::selection { background: #ffb224; color: #1a1206; }
+
+/* D5 — scrim behind the card + actions zone (Chiang's spotlight
+   discipline): the constellation art keeps full strength everywhere
+   text is not. .hero-wrap already sits at z-index 1 above this. */
+.hero-sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 42%, rgba(4,6,11,.55), rgba(4,6,11,0) 70%);
+}
+
+/* D9 — scrollspy underline nav (Chiang's rail rule, rotated to a
+   horizontal nav): every link carries a 14px muted rule; the active
+   section's rule grows to 28px in amber and its label goes full ink.
+   main.js toggles .active via IntersectionObserver. */
+.nav-list a { position: relative; }
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 14px;
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
+  transition: width var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.nav-list a.active { color: #f0efea; }
+.nav-list a.active::after { width: 28px; background: #ffb224; }

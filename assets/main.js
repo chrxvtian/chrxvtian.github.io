@@ -172,6 +172,41 @@
     applyFlip();
   }
 
+  /* Scrollspy nav (D9, design coat Dec 28, 2026): Chiang-style
+     underline rule — the nav link for the section in view carries
+     .active (rule grows 14px -> 28px and turns amber, in CSS).
+     In-page anchors only; pages without those sections (the
+     subpages share this script) simply never activate. Placed
+     before the constellation block, whose early return must not
+     skip it. */
+  var spyLinks = document.querySelectorAll('.nav-list a[href^="#"]');
+  var spySections = [];
+  spyLinks.forEach(function (a) {
+    var target = null;
+    try { target = document.querySelector(a.getAttribute("href")); } catch (e) { target = null; }
+    if (target) spySections.push({ link: a, el: target });
+  });
+  if (spySections.length && "IntersectionObserver" in window) {
+    var spyHero = document.querySelector(".hero");
+    var spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        if (spyHero && entry.target === spyHero) {
+          /* The hero occupies the band: no section is active. The
+             hero is observed first, so a section entry in the same
+             batch still wins below. */
+          spySections.forEach(function (s) { s.link.classList.remove("active"); });
+          return;
+        }
+        spySections.forEach(function (s) {
+          s.link.classList.toggle("active", s.el === entry.target);
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    if (spyHero) spyObserver.observe(spyHero);
+    spySections.forEach(function (s) { spyObserver.observe(s.el); });
+  }
+
   /* Constellation */
   var canvas = document.getElementById("swarm-canvas");
   if (!canvas || !canvas.getContext) return;
