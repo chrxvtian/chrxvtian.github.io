@@ -70,6 +70,60 @@
     updateTl();
   }
 
+  /* Scroll-depth 3D — profile planes and work cards sit at different
+     translateZ depths (data-z) inside perspective stages and shift at
+     different rates (data-rate) as they pass through the viewport.
+     rAF-driven, transform only. Reduced motion or no support: nothing
+     is applied and everything renders flat and fully visible. */
+  var depthEls = document.querySelectorAll("[data-depth]");
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  function clearDepth() {
+    depthEls.forEach(function (el) { el.style.transform = ""; });
+  }
+  if (depthEls.length && !reduceMotion.matches) {
+    rootEl.classList.add("depth-on");
+    var depthTick = false;
+    var updateDepth = function () {
+      depthTick = false;
+      if (reduceMotion.matches) { clearDepth(); return; }
+      var vh = window.innerHeight || 1;
+      depthEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var z = parseFloat(el.getAttribute("data-z") || "0");
+        var rate = parseFloat(el.getAttribute("data-rate") || "0.5");
+        var delta = (r.top + r.height / 2 - vh / 2) / vh;
+        delta = Math.max(-1, Math.min(1, delta)); /* clamped through-viewport range */
+        var y = (-delta * rate * 36).toFixed(1);
+        var rx = (delta * rate * -2.4).toFixed(2);
+        el.style.transform =
+          "translate3d(0px, " + y + "px, " + z + "px) rotateX(" + rx + "deg)";
+      });
+    };
+    var onDepthScroll = function () {
+      if (!depthTick) { depthTick = true; window.requestAnimationFrame(updateDepth); }
+    };
+    window.addEventListener("scroll", onDepthScroll, { passive: true });
+    window.addEventListener("resize", onDepthScroll);
+    updateDepth();
+  }
+
+  /* Business-card tilt — fine pointers only, motion allowed. */
+  var bizCard = document.getElementById("biz-card");
+  if (bizCard && finePointer.matches && !reduceMotion.matches) {
+    bizCard.addEventListener("pointermove", function (e) {
+      if (reduceMotion.matches) return;
+      var r = bizCard.getBoundingClientRect();
+      var px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+      var py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+      bizCard.style.setProperty("--ry", (px * 5).toFixed(2) + "deg");
+      bizCard.style.setProperty("--rx", (-py * 5).toFixed(2) + "deg");
+    });
+    bizCard.addEventListener("pointerleave", function () {
+      bizCard.style.setProperty("--rx", "0deg");
+      bizCard.style.setProperty("--ry", "0deg");
+    });
+  }
+
   /* Constellation */
   var canvas = document.getElementById("swarm-canvas");
   if (!canvas || !canvas.getContext) return;
@@ -156,7 +210,7 @@
   draw();
   if (reduceMotion.matches) return;
 
-  var frame = canvas.parentElement;
+  var frame = canvas.closest ? canvas.closest(".hero") : canvas.parentElement;
   if (frame) {
     frame.addEventListener("pointermove", function (e) {
       var r = frame.getBoundingClientRect();

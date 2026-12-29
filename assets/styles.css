@@ -189,31 +189,139 @@ body {
 }
 .nav-list a:hover { color: var(--accent); }
 
-/* Hero */
-.hero { padding-top: 3.5rem; }
-.hero-eyebrow { color: var(--accent); margin-bottom: 1.25rem; }
-.hero-title {
-  margin: 0;
-  font-size: clamp(2.75rem, 11.5vw, 8rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-  text-transform: uppercase;
+/* Hero — the business card. The constellation backdrop stays, subdued
+   behind one centered card object. The card is complete and readable
+   with no JS and no motion; tilt is a fine-pointer enhancement only. */
+.hero {
+  position: relative;
+  padding-top: 3rem;
+  padding-bottom: 3.5rem;
+  overflow: hidden;
 }
-.line-mask { display: block; overflow: hidden; }
-.line { display: block; }
-.hero-sub {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  max-width: 44rem;
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+}
+.hero-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#swarm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-wrap { position: relative; z-index: 1; }
+.biz-card {
+  max-width: 46rem;
+  margin-inline: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.55), inset 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.biz-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.875rem;
+}
+.biz-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.biz-photo {
+  width: 112px; height: 112px;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 5px;
+  background: var(--card);
+  object-fit: cover;
+  flex: none;
+}
+.biz-id { flex: 1 1 16rem; min-width: 0; }
+.biz-name {
+  margin: 0;
+  font-size: clamp(1.875rem, 6.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.biz-role {
+  margin: 0.625rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.35;
 }
 .hero-lede {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.6vw, 1.625rem);
-  line-height: 1.45;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  line-height: 1.5;
   color: var(--ink);
 }
+.biz-rows {
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.biz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 1.25rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--line);
+}
+.biz-row dt { flex: none; min-width: 6.5rem; }
+.biz-row dd { margin: 0; font-family: var(--font-mono); font-size: 0.9375rem; }
+.biz-row dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.biz-row dd a:hover { color: var(--accent); }
+.biz-handles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1.25rem 0 0; padding: 0;
+}
+.biz-handles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  transition: border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
+}
+.biz-handles a:hover { border-color: var(--accent); color: var(--accent); }
+.biz-handles .handle { color: var(--muted); }
+.biz-actions { margin-top: 1.5rem; }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -235,40 +343,18 @@ body {
 }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
 .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--panel); }
-
-.hero-visual { margin-top: 3rem; }
-.hero-frame {
-  position: relative;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  overflow: hidden;
-}
-.hero-poster {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-#swarm-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
 .hero-caption {
-  position: absolute;
-  left: 1rem; bottom: 0.875rem;
-  color: var(--ink);
-  background: var(--ground);
-  padding: 0.375rem 0.625rem;
+  max-width: 46rem;
+  margin: 1rem auto 0;
+  color: var(--muted);
 }
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2.5rem;
-  padding-block: 1.25rem 0;
+/* Card tilt — enhancement only: fine pointer, motion allowed. JS sets
+   --rx / --ry; without JS the variables are unset and the card is flat. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .biz-card {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform var(--dur) var(--ease);
+  }
 }
 
 /* Sections */
@@ -324,7 +410,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  min-height: 44px;
+  min-height: 48px;
   color: var(--ink);
   font-weight: 700;
   text-underline-offset: 0.25em;
@@ -439,7 +525,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  min-height: 44px;
+  min-height: 48px;
   color: var(--accent);
   font-weight: 700;
   text-underline-offset: 0.25em;
@@ -495,7 +581,7 @@ body {
   letter-spacing: -0.03em;
   color: var(--ink);
 }
-.tl-body h3 { margin: 0.5rem 0 0; font-size: 1.375rem; line-height: 1.25; }
+.tl-body h3, .tl-body h4 { margin: 0.5rem 0 0; font-size: 1.375rem; line-height: 1.25; }
 .tl-body p { margin: 0.5rem 0 0; color: var(--muted); max-width: 40rem; }
 .tl-date { color: var(--accent); }
 
@@ -530,7 +616,105 @@ body {
 }
 .about-note { margin: 0; color: var(--muted); max-width: 36rem; font-size: 1.125rem; }
 
+/* Profile — scroll-depth 3D. A perspective stage; content planes sit at
+   different translateZ depths (data-z, set in the markup) and main.js
+   shifts them at different rates (data-rate) on scroll via rAF,
+   transform/opacity only. With JS off or reduced motion, no transform
+   is ever applied: every plane renders flat, static, fully visible. */
+.depth-stage {
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+  transform-style: preserve-3d;
+  display: grid;
+  gap: 3.5rem;
+}
+.depth-scope {
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+}
+.depth-plane { transform-style: preserve-3d; }
+html.depth-on [data-depth] { will-change: transform; }
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  padding: 1.25rem 1.5rem;
+}
+.plane-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.plane-intro { margin-bottom: 2rem; }
+
+/* GeekDrive built cores */
+.cores { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.cores h4 { margin: 0; font-size: 1.375rem; line-height: 1.25; }
+.cores p { margin: 0.75rem 0 0; color: var(--muted); max-width: 42rem; }
+.cores .cores-proof { margin-top: 1.25rem; color: var(--accent); }
+
+/* Chip rows — shared by GeekDrive cores and Services */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1.25rem 0 0; padding: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* Services */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+.service-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+}
+.service-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.service-promise {
+  margin: 0.625rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.4;
+}
+.service-card .chip { background: var(--card); border-color: var(--line); }
+.service-note { margin: 1rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.services-more { margin: 2rem 0 0; color: var(--muted); font-size: 1.125rem; }
+.services-more .text-link { color: var(--accent); }
+
 /* Contact */
+.link-card-call { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.link-card-call .link-name { color: var(--accent); }
 .contact { padding-bottom: 5rem; }
 .contact-title {
   margin: 0.75rem 0 0;
@@ -586,15 +770,6 @@ body {
    Recipe (F4.2): 28px rise, opacity 700ms / transform 800ms on --ease.
    Elements at or above the landing viewport start visible (main.js). */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-title .line {
-    animation: line-up var(--dur-long) var(--ease) both;
-  }
-  .hero-title .line-mask:nth-child(2) .line { animation-delay: 60ms; }
-  .hero-title .line-mask:nth-child(3) .line { animation-delay: 120ms; }
-  @keyframes line-up {
-    from { transform: translateY(110%); }
-    to { transform: translateY(0); }
-  }
   html.motion-ok .reveal {
     opacity: 0;
     transform: translateY(28px);
@@ -613,6 +788,7 @@ body {
     transition-duration: 0.01ms !important;
   }
   #swarm-canvas { display: none; }
+  [data-depth], .biz-card { transform: none !important; }
 }
 
 /* Reduced motion, layer 2 (F4.3): the root data-motion attribute, set by
@@ -626,14 +802,33 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 }
 html[data-motion="reduced"] #swarm-canvas { display: none; }
 html[data-motion="reduced"] .reveal { opacity: 1 !important; transform: none !important; }
+html[data-motion="reduced"] [data-depth] { transform: none !important; }
+html[data-motion="reduced"] .biz-card { transform: none !important; }
+
+/* Flagship perspective (review NOTE): the GeekDrive flagship carries a
+   -20px Z depth but sat under a plain .wrap, so its Z produced no depth
+   scaling. Giving the #work wrap a perspective ancestor role is a pure
+   rendering change — perspective on a parent does not affect layout,
+   box sizes, or overflow — and the card grid inside it keeps its own
+   .depth-scope perspective. */
+#work .wrap {
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+}
+
+@media (min-width: 72rem) {
+  .service-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
 
 /* Desktop */
 @media (min-width: 48rem) {
   section[id], #geekdrive-how { scroll-margin-top: 5.5rem; }
   .wrap { padding-inline: 2rem; }
-  .hero { padding-top: 5rem; }
-  .hero-sub { grid-template-columns: 1fr auto; align-items: end; max-width: none; }
+  .hero { padding-top: 4.5rem; padding-bottom: 5rem; }
+  .biz-card { padding: 2.5rem; }
+  .biz-photo { width: 136px; height: 136px; }
   .card-grid { grid-template-columns: 1fr 1fr; }
+  .service-grid { grid-template-columns: 1fr 1fr; }
   .card-featured { grid-column: 1 / -1; }
   .mech-grid { grid-template-columns: 1fr 1fr; }
   .stat-row { grid-template-columns: repeat(4, 1fr); }
@@ -642,4 +837,48 @@ html[data-motion="reduced"] .reveal { opacity: 1 !important; transform: none !im
   .timeline::before { left: 5px; }
   .link-grid { grid-template-columns: 1fr 1fr; }
   .section { padding-top: 9rem; }
+}
+
+/* Mobile business-card compaction (review FIX, 402x874 first-viewport fit):
+   below the desktop breakpoint the card is tightened so the ENTIRE card —
+   portrait, name, role, lede, location/phone rows, all four handle pills
+   and both action buttons — lands inside the first phone viewport.
+   Levers: hero/header spacing above the card, card padding, portrait
+   size, the photo/name row staying side-by-side instead of stacking,
+   type steps (name 30px -> 26px, role 18px -> 16px, lede 18px -> 16px,
+   card row values 15px -> 13px — the mono handle size already on the
+   card), and row gaps. No copy changes. Every interactive target keeps
+   its >=44px size: handle pills stay min-height 44px, action buttons
+   stay min-height 48px, the phone link stays min-height 44px. Desktop
+   (>=48rem) rules above are untouched. */
+@media (max-width: 47.99rem) {
+  .header-inner { padding-block: 0.375rem; gap: 0.25rem 1rem; }
+  .hero { padding-top: 0.75rem; padding-bottom: 2rem; }
+  .biz-card { padding: 1rem 1rem 1.125rem; border-radius: 1.125rem; }
+  .biz-strip { padding-bottom: 0.5rem; }
+  .biz-main { flex-wrap: nowrap; gap: 0.875rem; margin-top: 0.875rem; }
+  .biz-photo { width: 80px; height: 80px; border-radius: 0.875rem; outline-offset: 4px; }
+  .biz-id { flex: 1 1 auto; }
+  .biz-name { font-size: 1.625rem; }
+  .biz-role { margin-top: 0.375rem; font-size: 1rem; line-height: 1.3; }
+  .hero-lede { margin-top: 0.75rem; font-size: 1rem; line-height: 1.45; }
+  .biz-rows { margin-top: 0.75rem; }
+  .biz-row { flex-wrap: nowrap; gap: 0.375rem 0.75rem; padding-block: 0.25rem; }
+  .biz-row dt { min-width: 5rem; }
+  .biz-row dd { font-size: 0.8125rem; min-width: 0; }
+  .biz-handles { margin-top: 0.625rem; gap: 0.375rem; }
+  .biz-handles a { padding: 0.5rem 0.625rem; }
+  .biz-actions { margin-top: 0.75rem; gap: 0.625rem; }
+  .biz-actions .btn { flex: 1 1 0; padding: 0.75rem; }
+}
+
+/* Narrow-phone header fit (<=400px): the four nav links carry 0.75rem
+   side padding each, which pushes the nav onto two rows at 360px and
+   adds ~48px of header above the card. Trimming only the links' side
+   padding (min-height stays 44px, type unchanged) lets the nav sit on
+   one row, so the whole card fits the 360x800 first viewport too. */
+@media (max-width: 25rem) {
+  .nav-list { gap: 0.25rem; }
+  .nav-list a { padding-inline: 0.375rem; }
+  .hero { padding-top: 0.5rem; }
 }
