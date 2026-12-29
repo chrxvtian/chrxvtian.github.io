@@ -282,7 +282,7 @@ h1 {
 .hero-art img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
@@ -671,7 +671,7 @@ html.motion-ok .reveal.inview {
   }
 
   .hero-art img {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 
