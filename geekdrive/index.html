@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeekDrive Case Study: Christian Geronimo Leyva Guevara</title>
+  <meta name="description" content="GeekDrive case study: my clean-room rebuild of a decentralized file-storage design, an encrypted, content-addressed vault that runs on machines you own. Full suite: 125 checks, 0 failures.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://chrxvtian.github.io/geekdrive/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Christian Geronimo Leyva Guevara, home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">CLG<i aria-hidden="true"> / </i><em>PORTFOLIO</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../#profile">Profile</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#services">Services</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="call-chip" href="tel:+1-951-384-9055">Call (951) 384-9055</a>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="wrap">
+      <p class="mono-label section-tag">Case study: Storage</p>
+      <h1 class="page-title">GeekDrive</h1>
+      <p class="page-lede">Your files. Your machines. Your keys. GeekDrive is my clean-room rebuild of a decentralized file-storage design: an encrypted, content-addressed vault that runs on machines you own.</p>
+
+      <div class="page-block">
+        <h2>My role</h2>
+        <p>I designed and built GeekDrive myself, slice by slice, and I proved each slice with drills before I called it done. The work below is the core layer: the vault itself and the app cores that run on it.</p>
+      </div>
+
+      <div class="page-block">
+        <h2>The problem</h2>
+        <p>File storage usually means trusting someone else's servers with your data in a form they can read. I wanted the opposite shape: files encrypted before anything leaves the device, stored as ciphertext, and recoverable by the owner alone. A public blockchain can witness the vault's state, but it should never hold the files, and the vault should never depend on it to open.</p>
+      </div>
+
+      <div class="page-block">
+        <h2>The work</h2>
+        <p>Files are encrypted before anything leaves the device. Each file is split into content-defined chunks, and the chunks are stored as ciphertext blocks. A public blockchain anchors fingerprints of the vault's state only. If every anchor stopped, the vault would still open, read, and recover. Recovery runs on 24 words alone, and I drilled it end to end.</p>
+        <p>On that core I built the app cores, each one named for what it does: Sealed Notes; Pass, a password keeper with TOTP one-time codes and a breach watchtower; Sign, hash-linked signing with offline certificates; Proof of Origin; the Radar core; group vaults with key rotation when a member is removed; store-and-forward mailboxes; resumable transfers; signed receipts; and a working command-line tool.</p>
+        <p>The build ran in slices 0 to 10, and every slice closed on proof. The core proof compared files byte for byte: 49 of 49 files identical. A re-run of the same proof came back 83 of 83. Each anchor transaction is constructed at 405 sats.</p>
+        <p>For the testnet proof, the anchor address received 0.05047872 tBSV and sent exactly 0.025 tBSV to the sigil address. I verified both transactions on two indexers.</p>
+      </div>
+
+      <div class="page-block">
+        <h2>The result</h2>
+        <p>GeekDrive stands at full feature parity. The full suite runs 125 checks with 0 failures, across slices 0 to 10. The vault opens from 24 words alone, its files verify byte for byte, and its anchors hold fingerprints only, never content.</p>
+      </div>
+
+      <p class="page-back"><a class="text-link" href="../#work">Back to the work</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">Christian Geronimo Leyva Guevara</p>
+      <p class="mono-label footer-note">GeekTek AI Technologies — Riverside County, California</p>
+      <p class="mono-label footer-note">&copy; 2026 Christian Geronimo Leyva Guevara</p>
+    </div>
+  </footer>
+</body>
+</html>

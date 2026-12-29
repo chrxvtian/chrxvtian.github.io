@@ -4,6 +4,8 @@
 
 Site: https://chrxvtian.github.io/
 
+Now (December 28, 2026): I am building Slice 1 of my new agent system on the blueprint my chiefs reviewed and I adopted. GeekDrive stands at full feature parity, with its suite at 125 checks green. This portfolio was just rebuilt from research into how other builders present their work.
+
 ## Links of record
 
 - LinkedIn: https://www.linkedin.com/in/christian-leyva-guevara-a476a2397
@@ -12,6 +14,9 @@ Site: https://chrxvtian.github.io/
 - Phone: +1-951-384-9055
 - GeekTek AI Technologies: https://chrxvtian.github.io/geektek-ai-technologies/
 - SolarGeek: https://chrxvtian.github.io/geektek-ai-technologies/solargeek/
+- GeekDrive case study: https://chrxvtian.github.io/geekdrive/
+- Field notes: https://chrxvtian.github.io/notes/
+- Card: https://chrxvtian.github.io/card/
 
 ## Sections
 

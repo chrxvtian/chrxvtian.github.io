@@ -1017,3 +1017,226 @@ html[data-motion="reduced"] .biz-card::before, html[data-motion="reduced"] .biz-
   .card-back .back-name { font-size: .62rem; line-height: 1.15; }
   .card-back .back-handle { font-size: .52rem; line-height: 1.15; }
 }
+
+/* ===== PORTFOLIO ADOPT ADDITIONS (Dec 28, 2026) ===== */
+/* Header contact chip: amber pill, always visible in the sticky header. */
+.call-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 0.9375rem; text-decoration: none;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.call-chip:hover { filter: brightness(1.08); }
+
+/* Hero card controls: Save contact ghost pill + Plain view quiet link. */
+.save-contact-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0.75rem 1.4rem; border-radius: 999px;
+  background: var(--panel); color: var(--ink);
+  font-weight: 700; text-decoration: none;
+  border: 1px solid var(--line);
+}
+.save-contact-btn:hover { border-color: var(--accent); color: var(--accent); }
+.plain-view-link {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0.5rem 0.25rem;
+  color: var(--muted); font-size: 0.9375rem;
+  text-underline-offset: 0.25em;
+}
+.plain-view-link:hover { color: var(--accent); }
+
+/* Card back: lede + QR plate row. The QR sits beside the lede so it
+   costs no extra row of face height; phone sizes tighten below. */
+.back-top { display: flex; align-items: center; gap: 1rem; }
+.back-top .hero-lede { flex: 1 1 auto; min-width: 0; }
+.qr-plate { margin: 0; flex: none; text-align: center; }
+.qr-plate img {
+  display: block; width: 96px; height: 96px;
+  border-radius: 0.5rem; background: #f0efea;
+}
+.qr-plate figcaption { margin-top: 0.35rem; font-size: 0.625rem; color: var(--muted); }
+
+/* Now block: top of Profile, outside the depth planes. */
+.now-block {
+  border: 1px solid var(--line); border-radius: 1rem;
+  background: var(--panel); padding: 1.25rem 1.5rem;
+  margin-bottom: 3.5rem;
+}
+.now-label { color: var(--accent); margin-bottom: 0.5rem; }
+.now-text { margin: 0; font-size: 1.125rem; line-height: 1.55; max-width: 46rem; }
+.now-text time { font-weight: 700; }
+
+/* Subpage shell (geekdrive/, notes/, card/) */
+.page-main { padding-top: 3rem; padding-bottom: 5rem; }
+.page-title {
+  margin: 0.75rem 0 0; font-size: clamp(2.25rem, 7vw, 4.5rem);
+  line-height: 1.02; letter-spacing: -0.02em;
+}
+.page-lede { margin: 1.25rem 0 0; font-size: 1.25rem; line-height: 1.55; color: var(--muted); max-width: 44rem; }
+.page-block { margin-top: 2.75rem; max-width: 44rem; }
+.page-block h2 { margin: 0; font-size: 1.625rem; line-height: 1.2; }
+.page-block p { margin: 0.875rem 0 0; color: var(--ink); }
+.page-block p.muted { color: var(--muted); }
+.page-back { margin-top: 3rem; }
+
+/* Field notes */
+.note-list { display: grid; gap: 1.25rem; margin-top: 2.5rem; max-width: 44rem; }
+.note-entry {
+  border: 1px solid var(--line); border-radius: 1rem;
+  background: var(--card); padding: 1.5rem;
+}
+.note-entry h2 { margin: 0.5rem 0 0; font-size: 1.375rem; line-height: 1.25; }
+.note-entry p { margin: 0.75rem 0 0; color: var(--muted); }
+.note-date { color: var(--accent); }
+
+/* /card bento one-pager */
+.bento {
+  display: grid; gap: 1rem; margin-top: 2rem;
+  grid-template-columns: 1fr;
+}
+.bento-tile {
+  border: 1px solid var(--line); border-radius: 1.25rem;
+  background: var(--card); padding: 1.25rem 1.5rem;
+}
+.bento-tile h2 { margin: 0.5rem 0 0; font-size: 1.375rem; line-height: 1.25; }
+.bento-tile p { margin: 0.625rem 0 0; color: var(--muted); }
+.bento-id { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.bento-photo { width: 96px; height: 96px; border-radius: 1rem; object-fit: cover; border: 1px solid var(--line); flex: none; }
+.bento-name { margin: 0; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.01em; }
+.bento-role { margin: 0.375rem 0 0; color: var(--accent); font-weight: 700; }
+.bento-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.bento-list { list-style: none; margin: 0.875rem 0 0; padding: 0; display: grid; gap: 0.25rem; }
+.bento-list a, .bento-list span {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--ink); text-decoration: none; font-size: 1rem;
+}
+.bento-list a:hover { color: var(--accent); }
+.bento-services { columns: 2; column-gap: 2rem; }
+.bento-services span { min-height: 0; padding-block: 0.3rem; font-size: 0.9375rem; }
+.bento-services li { break-inside: avoid; }
+.bento-services span { min-height: 44px; }
+@media (min-width: 48rem) {
+  .bento { grid-template-columns: 1fr 1fr; }
+  .bento-id-tile { grid-column: 1 / -1; }
+}
+@media (max-width: 47.99rem) {
+  .page-main { padding-top: 1.5rem; padding-bottom: 3rem; }
+  .bento { gap: 0.75rem; margin-top: 1.25rem; }
+  .bento-tile { padding: 1rem 1.125rem; }
+  .bento-photo { width: 72px; height: 72px; }
+  .bento-name { font-size: 1.375rem; }
+  .bento-list a, .bento-list span { min-height: 44px; font-size: 0.9375rem; }
+  .bento-services span { min-height: 0; }
+}
+
+/* Card back phone fit with QR (<=47.99rem): the baseline back already
+   overflowed at 402 (scrollHeight 220 vs clientHeight 204), so this
+   block tightens the whole back face: face padding and gaps, strip,
+   lede size, QR plate, and the link tiles at their 44px floor. Copy
+   unchanged; no tap target below 44px. */
+@media (max-width: 47.99rem) {
+  .card-back { padding: 0.45rem 0.7rem; gap: 0.12rem; }
+  .card-back .biz-strip { font-size: 0.54rem; line-height: 1.25; padding-bottom: 0.15rem; }
+  .card-back .back-top { gap: 0.6rem; }
+  .card-back .hero-lede { font-size: 0.68rem; line-height: 1.24; }
+  .card-back .qr-plate img { width: 56px; height: 56px; border-radius: 0.375rem; }
+  .card-back .qr-plate figcaption { margin-top: 0.2rem; font-size: 0.5rem; letter-spacing: 0.08em; }
+  .card-back .back-links { gap: 0.3rem; }
+  .card-back .back-links a { min-height: 44px; padding: 0.22rem 0.4rem; gap: 0.08rem; }
+  .card-back .back-name { font-size: 0.66rem; line-height: 1.18; }
+  .card-back .back-handle { font-size: 0.54rem; line-height: 1.18; }
+}
+/* 360px back fit: same compaction, one step further (tiles already at
+   the 44px floor here in the earlier block). */
+@media (max-width: 23.75rem) {
+  .card-back { padding: 0.3rem 0.6rem; gap: 0.06rem; }
+  .card-back .biz-strip { font-size: 0.5rem; line-height: 1.2; padding-bottom: 0.05rem; }
+  .card-back .back-top { gap: 0.5rem; }
+  .card-back .hero-lede { font-size: 0.6rem; line-height: 1.2; }
+  .card-back .qr-plate img { width: 52px; height: 52px; }
+  .card-back .qr-plate figcaption { margin-top: 0.15rem; font-size: 0.46rem; }
+  .card-back .back-links { gap: 0.2rem; }
+  .card-back .back-links a { min-height: 44px; padding: 0.15rem 0.32rem; }
+  .card-back .back-name { font-size: 0.6rem; line-height: 1.15; }
+  .card-back .back-handle { font-size: 0.5rem; line-height: 1.15; }
+}
+
+/* /card page: one-screen fit. The card page is a standalone digital
+   business card (the QR target), so it carries no site header or
+   footer; the Full portfolio tile is the route back. Compact tile
+   padding, two-column link lists on phones, tight page padding. */
+.card-main { padding-top: 2rem; padding-bottom: 2rem; }
+@media (max-width: 47.99rem) {
+  .card-main { padding-top: 1rem; padding-bottom: 1rem; }
+  .card-main .bento { gap: 0.5rem; margin-top: 0; }
+  .card-main .bento-tile { padding: 0.75rem 1rem; }
+  .card-main .bento-list { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .card-main .bento-services { grid-template-columns: none; }
+  .card-main .bento-actions { margin-top: 0.625rem; }
+}
+
+/* Header phone compaction (adopt fix): the Notes link widened the nav
+   and the call chip added a third row (header measured 201px at 402).
+   Chip sits on the brand row, nav links tighten so all five fit one
+   row, and the whole header returns to about 104px at phone widths. */
+@media (max-width: 47.99rem) {
+  .header-inner { gap: 0.25rem 1rem; }
+  .call-chip { order: 2; }
+  .site-nav { order: 3; }
+  .nav-list a { padding-inline: 0.45rem; font-size: 0.72rem; letter-spacing: 0.06em; }
+}
+@media (max-width: 25rem) {
+  .brand { font-size: 0.875rem; }
+  .call-chip { font-size: 0.8125rem; padding-inline: 0.7rem; }
+  .nav-list a { padding-inline: 0.3rem; font-size: 0.68rem; letter-spacing: 0.04em; }
+}
+/* Services list on /card: real multi-column text list, not a grid. */
+.bento-services { display: block; columns: 2; column-gap: 2rem; }
+.bento-services li { break-inside: avoid; }
+.card-main .bento-services { display: block; }
+@media (max-width: 47.99rem) {
+  .card-main .bento-name { font-size: 1.25rem; }
+  .card-main .bento-photo { width: 64px; height: 64px; }
+  .card-main .bento-role { font-size: 0.9rem; }
+  .card-main .bento-list { font-size: 0.875rem; line-height: 1.35; }
+  .card-main .btn { padding-inline: 1rem; font-size: 0.9375rem; }
+}
+
+/* /card fit round 2: identity text column flexes beside the photo
+   (it was wrapping to a full-width row under the photo), tile labels
+   and lists tighten, services rows compact. */
+.bento-id { flex-wrap: nowrap; }
+.bento-id > div { flex: 1 1 auto; min-width: 0; }
+.card-main { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.card-main .bento { gap: 0.75rem; }
+.card-main .bento-tile { padding: 1.125rem 1.25rem; }
+.card-main .section-tag { margin-bottom: 0.4rem; }
+.card-main .bento-list { margin-top: 0.5rem; }
+.bento-services span { padding-block: 0.2rem; line-height: 1.4; }
+@media (max-width: 47.99rem) {
+  .card-main .bento-tile { padding: 0.625rem 0.875rem; }
+  .card-main .bento-list a, .card-main .bento-list span { font-size: 0.8125rem; line-height: 1.35; }
+}
+
+/* /card fit round 3: bento top margin off, phone main padding down,
+   tighter identity rhythm, smaller services type, action buttons
+   sized to share one row down to 360px. */
+.card-main .bento { margin-top: 0; }
+.card-main .bento-id { gap: 0.875rem; }
+.card-main .bento-role { margin-top: 0.25rem; }
+.card-main .bento-tile p { margin-top: 0.4rem; }
+.card-main .bento-tile .bento-role { margin-top: 0.25rem; }
+@media (max-width: 47.99rem) {
+  .card-main { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .card-main .btn { padding-inline: 0.8rem; font-size: 0.875rem; }
+  .card-main .bento-services span { font-size: 0.8125rem; }
+  .card-main .bento-actions { margin-top: 0.5rem; }
+}
+
+/* /card fit round 4: final phone trims (14px needed at 402). */
+@media (max-width: 47.99rem) {
+  .card-main .bento { gap: 0.625rem; }
+  .card-main .bento-tile { padding: 0.5rem 0.875rem; }
+  .card-main .bento-services span { padding-block: 0.12rem; }
+}

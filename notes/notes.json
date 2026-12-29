@@ -1,0 +1,27 @@
+[
+  {
+    "date": "2026-12-28",
+    "title": "GeekDrive parity build",
+    "body": "The parity slices landed: Sealed Notes, Pass with TOTP codes and a breach watchtower, Sign, Proof of Origin, group vaults with key rotation, store-and-forward mailboxes, resumable transfers, signed receipts, and the command-line tool. Full suite: 125 checks, 0 failures."
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Testnet proof, split",
+    "body": "The GeekDrive anchor address received 0.05047872 tBSV from the testnet faucet and sent exactly 0.025 tBSV to the sigil address, keeping the rest as change. Both transactions verified on two indexers."
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Portfolio rebuilt",
+    "body": "This site was rebuilt as a physical business card that flips in 3D, with a scroll-depth profile below it. After publishing, all 29 served files verified byte for byte against the pushed build."
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Evolution Pass 3",
+    "body": "The third evolution pass over my swarm produced 79 findings. The fix campaign landed 36 of 36 fixes the same day."
+  },
+  {
+    "date": "2026-12-28",
+    "title": "One vocabulary for jobs",
+    "body": "149 jobs in the Curia store were reconciled onto one job vocabulary, with 231 checks passing."
+  }
+]

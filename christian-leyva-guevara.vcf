@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Guevara;Christian;Geronimo Leyva;;
+FN:Christian Geronimo Leyva Guevara
+TITLE:Developer
+ORG:GeekTek AI Technologies
+TEL;TYPE=CELL,VOICE:+1-951-384-9055
+URL:https://chrxvtian.github.io/
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/christian-leyva-guevara-a476a2397
+URL;TYPE=GitHub:https://github.com/chrxvtian
+URL;TYPE=Instagram:https://www.instagram.com/cc.chrxvtian
+ADR;TYPE=HOME:;;;Riverside County;CA;;USA
+PHOTO;VALUE=URI:https://chrxvtian.github.io/assets/portrait-2026-300.jpg
+END:VCARD

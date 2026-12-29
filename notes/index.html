@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notes: Christian Geronimo Leyva Guevara</title>
+  <meta name="description" content="Short dated notes on my work: builds, proofs, and what landed.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://chrxvtian.github.io/notes/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Christian Geronimo Leyva Guevara, home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">CLG<i aria-hidden="true"> / </i><em>PORTFOLIO</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../#profile">Profile</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#services">Services</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="call-chip" href="tel:+1-951-384-9055">Call (951) 384-9055</a>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="wrap">
+      <p class="mono-label section-tag">Field notes</p>
+      <h1 class="page-title">Notes</h1>
+      <p class="page-lede">Short dated notes on the work, newest first.</p>
+      <div class="note-list" id="note-list"></div>
+      <noscript>
+        <div class="note-list">
+          <article class="note-entry">
+            <p class="mono-label note-date"><time datetime="2026-12-28">December 28, 2026</time></p>
+            <h2>GeekDrive parity build</h2>
+            <p>The parity slices landed: Sealed Notes, Pass with TOTP codes and a breach watchtower, Sign, Proof of Origin, group vaults with key rotation, store-and-forward mailboxes, resumable transfers, signed receipts, and the command-line tool. Full suite: 125 checks, 0 failures.</p>
+          </article>
+          <article class="note-entry">
+            <p class="mono-label note-date"><time datetime="2026-12-28">December 28, 2026</time></p>
+            <h2>Testnet proof, split</h2>
+            <p>The GeekDrive anchor address received 0.05047872 tBSV from the testnet faucet and sent exactly 0.025 tBSV to the sigil address, keeping the rest as change. Both transactions verified on two indexers.</p>
+          </article>
+          <article class="note-entry">
+            <p class="mono-label note-date"><time datetime="2026-12-28">December 28, 2026</time></p>
+            <h2>Portfolio rebuilt</h2>
+            <p>This site was rebuilt as a physical business card that flips in 3D, with a scroll-depth profile below it. After publishing, all 29 served files verified byte for byte against the pushed build.</p>
+          </article>
+          <article class="note-entry">
+            <p class="mono-label note-date"><time datetime="2026-12-28">December 28, 2026</time></p>
+            <h2>Evolution Pass 3</h2>
+            <p>The third evolution pass over my swarm produced 79 findings. The fix campaign landed 36 of 36 fixes the same day.</p>
+          </article>
+          <article class="note-entry">
+            <p class="mono-label note-date"><time datetime="2026-12-28">December 28, 2026</time></p>
+            <h2>One vocabulary for jobs</h2>
+            <p>149 jobs in the Curia store were reconciled onto one job vocabulary, with 231 checks passing.</p>
+          </article>
+        </div>
+      </noscript>
+      <p class="page-back"><a class="text-link" href="../">Back to the portfolio</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">Christian Geronimo Leyva Guevara</p>
+      <p class="mono-label footer-note">GeekTek AI Technologies — Riverside County, California</p>
+      <p class="mono-label footer-note">&copy; 2026 Christian Geronimo Leyva Guevara</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var list = document.getElementById("note-list");
+      if (!list || !window.fetch) return;
+      fetch("notes.json")
+        .then(function (r) { return r.json(); })
+        .then(function (entries) {
+          entries.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })
+            .forEach(function (e) {
+              var art = document.createElement("article");
+              art.className = "note-entry";
+              var d = document.createElement("p");
+              d.className = "mono-label note-date";
+              var t = document.createElement("time");
+              t.setAttribute("datetime", e.date);
+              t.textContent = e.date;
+              d.appendChild(t);
+              var h = document.createElement("h2");
+              h.textContent = e.title;
+              var b = document.createElement("p");
+              b.textContent = e.body;
+              art.appendChild(d); art.appendChild(h); art.appendChild(b);
+              list.appendChild(art);
+            });
+        })
+        .catch(function () { /* the noscript-style static route is the printed page itself */ });
+    })();
+  </script>
+</body>
+</html>
